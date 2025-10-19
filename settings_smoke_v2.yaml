@@ -1,0 +1,61 @@
+account_size_usd: 300.0
+data_dir: ai_crypto_bot/data_store
+execution_modes:
+  backtest:
+    base_url: https://api.binance.com
+    websocket_url: wss://stream.binance.com:9443/ws
+    api_keys:
+      api_key: DUMMY_BACKTEST_KEY
+      api_secret: DUMMY_BACKTEST_SECRET
+    recv_window_ms: 5000
+  paper:
+    base_url: https://testnet.binance.vision
+    websocket_url: wss://testnet.binance.vision/ws
+    api_keys:
+      api_key: YOUR_TESTNET_KEY
+      api_secret: YOUR_TESTNET_SECRET
+    recv_window_ms: 5000
+  live:
+    base_url: https://api.binance.com
+    websocket_url: wss://stream.binance.com:9443/ws
+    api_keys:
+      api_key: YOUR_MAINNET_KEY
+      api_secret: YOUR_MAINNET_SECRET
+    recv_window_ms: 5000
+logging:
+  log_dir: logs
+  log_level: INFO
+  flush_interval_sec: 10
+risk:
+  max_daily_loss_pct: 10.0
+  max_monthly_drawdown_pct: 20.0
+  trailing_stop_pct: 3.0
+  api_error_threshold_pct: 5.0
+  consecutive_loss_limit: 3
+strategy:
+  rl_model_path: ai_crypto_bot/rl/agent_model.zip
+  observation_window: 60
+  anomaly_threshold: 3.0
+  train_start_year: 2022
+  train_end_year: 2023
+  valid_year: 2024
+reward_shaping:
+  action_penalty: 0.0001
+  drawdown_penalty_factor: 0.3
+  drawdown_penalty_cap: 0.012
+  hold_bonus: 0.0003
+  hold_bonus_decay: 0.000018
+  anomaly_window: 45
+  anomaly_reward_scale: 0.00045
+  anomaly_flat_penalty: 0.0001
+  entry_anomaly_reward_scale: 0.00027
+  hold_anomaly_boost: 0.00012
+universe:
+  base_quote: USDT
+  symbols:
+  - BTCUSDT
+  - ETHUSDT
+  - SOLUSDT
+  max_symbols: 3
+  min_volume_ratio: 1.0
+  lookback_candles: 100
